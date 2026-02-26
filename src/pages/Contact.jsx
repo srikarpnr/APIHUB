@@ -41,15 +41,15 @@ function Contact() {
                   <div className="row g-3">
                     <div className="col-md-6 text-dark font-bold">
                       <label className="form-label font-bold">First Name</label>
-                      <input type="text" className="form-control bg-light border-0 p-3 rounded-3" placeholder="John" />
+                      <input type="text" className="form-control bg-light border-0 p-3 rounded-3" placeholder="" />
                     </div>
                     <div className="col-md-6 text-dark font-bold">
                       <label className="form-label font-bold">Last Name</label>
-                      <input type="text" className="form-control bg-light border-0 p-3 rounded-3" placeholder="Doe" />
+                      <input type="text" className="form-control bg-light border-0 p-3 rounded-3" placeholder="" />
                     </div>
                     <div className="col-12 text-dark font-bold">
-                      <label className="form-label font-bold">Email Address</label>
-                      <input type="email" className="form-control bg-light border-0 p-3 rounded-3" placeholder="john@example.com" />
+                      <label className="form-label font-bold">Email </label>
+                      <input type="email" className="form-control bg-light border-0 p-3 rounded-3" placeholder="@example.com" />
                     </div>
                     <div className="col-12 text-dark font-bold">
                       <label className="form-label font-bold">Subject</label>
