@@ -31,7 +31,7 @@ function About() {
         <div className="col-lg-6">
           <div className="bg-light p-2 rounded-4 shadow-sm">
             <img
-              src="https://images.unsplash.com/photo-1558494949-ef010cbdcc51?q=80&w=2021&auto=format&fit=crop"
+              src="https://static.vecteezy.com/system/resources/previews/022/371/794/non_2x/application-programming-interface-api-software-development-tool-information-technology-modern-technology-internet-and-networking-concept-on-dark-blue-background-vector.jpg"
               className="img-fluid rounded-4"
               alt="Technology Hub"
             />
