@@ -1,77 +1,104 @@
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 
-function Food() {
-  const [meals, setMeals] = useState([]);
+function Recipies() {
+  const [recipes, setRecipes] = useState([]);
   const [search, setSearch] = useState("Chicken");
+  const [loading, setLoading] = useState(false);
 
-  const getMeals = (query) => {
-    fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${query}`)
-      .then(res => res.json())
-    //   .then(data=>{console.log(data)
-    //   });
-      .then(data => {
-        if (data.meals) {
-          setMeals(data.meals);
-        } else {
-          setMeals([]);
-        }
-      });
+  const getRecipes = async (query) => {
+    setLoading(true);
+    try {
+      const response = await fetch(
+        `https://www.themealdb.com/api/json/v1/1/search.php?s=${query}`
+      );
+      const data = await response.json();
+      setRecipes(data.meals || []);
+    } catch (error) {
+      console.error("Error fetching recipes:", error);
+    }
+    setLoading(false);
   };
 
-  // ✅ Load initially
   useEffect(() => {
-    getMeals("Chicken");
+    getRecipes("Chicken");
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-100 p-8">
-
-      {/* 🔍 Search Section */}
-      <div className="flex gap-4 mb-6 justify-center">
-        <input
-          type="text"
-          placeholder="Search Food..."
-          className="p-2 border rounded w-64"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-
-        <button
-          onClick={() => getMeals(search)}
-          className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"
-        >
-          Search
-        </button>
+    <div className="container py-5">
+      <div className="text-center mb-5">
+        <h1 className="display-4 fw-bold text-success">Cooking Master</h1>
+        <p className="lead text-muted">Discover delicious recipes for every occasion</p>
       </div>
 
-      <h2 className="text-2xl mb-6 text-gray-600 text-center font-bold">
-        Recipe List
-      </h2>
-
-      {/* 🍔 Food Grid */}
-      <div className="grid grid-cols-4 gap-6">
-        {meals.map((item) => (
-          <div
-            key={item.idMeal}
-            className="bg-white shadow rounded overflow-hidden hover:scale-105 transition"
+      <div className="search-container mb-5">
+        <div className="input-group">
+          <input
+            type="text"
+            className="form-control search-input"
+            placeholder="Search for ingredients or dishes..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            onKeyPress={(e) => e.key === 'Enter' && getRecipes(search)}
+          />
+          <button
+            onClick={() => getRecipes(search)}
+            className="btn btn-success px-4 ms-2 rounded-pill shadow-sm"
           >
-            <img
-              src={item.strMealThumb}
-              alt={item.strMeal}
-              className="h-48 w-full object-cover"
-            />
-            <div className="bg-green-500 text-white text-center py-2">
-              {item.strMeal}
-            </div>
-            <p className="text-center py-2 font-semibold">
-              Category: {item.strCategory}
-            </p>
-          </div>
-        ))}
+            Find Recipes
+          </button>
+        </div>
       </div>
 
+      {loading ? (
+        <div className="text-center my-5">
+          <div className="spinner-grow text-success" role="status">
+            <span className="visually-hidden">Loading...</span>
+          </div>
+        </div>
+      ) : (
+        <div className="row g-4">
+          {recipes.length > 0 ? (
+            recipes.map((item) => (
+              <div key={item.idMeal} className="col-md-6 col-lg-4">
+                <div className="card h-100 api-card shadow-sm border-0">
+                  <div className="position-relative overflow-hidden" style={{ height: "250px" }}>
+                    <img
+                      src={item.strMealThumb}
+                      alt={item.strMeal}
+                      className="card-img-top w-100 h-100"
+                      style={{ objectFit: "cover" }}
+                    />
+                    <div className="position-absolute bottom-0 start-0 p-3 bg-dark bg-opacity-50 text-white w-100">
+                      <span className="badge bg-success rounded-pill">{item.strCategory}</span>
+                    </div>
+                  </div>
+                  <div className="card-body bg-white">
+                    <h5 className="card-title fw-bold text-dark">{item.strMeal}</h5>
+                    <p className="text-muted small mb-3">Origin: {item.strArea}</p>
+
+                    <div className="d-flex flex-wrap gap-1 mb-4">
+                      <span className="badge bg-light text-success border border-success small" style={{ fontSize: "0.7rem" }}>{item.strTags ? item.strTags.split(',')[0] : 'Delicious'}</span>
+                    </div>
+
+                    <button
+                      className="btn btn-outline-success w-100 rounded-pill fw-bold"
+                      onClick={() => window.open(`https://www.google.com/search?q=${item.strMeal}+recipe`, '_blank')}
+                    >
+                      View Full Recipe
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))
+          ) : (
+            <div className="text-center w-100 py-5">
+              <h3 className="text-muted">No recipes found. Try searching for something else!</h3>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }
 
-export default Food;
+export default Recipies;
